@@ -1161,22 +1161,6 @@ a:hover {
   .about-experience {
     padding: 1.25rem 1.25rem;
   }
-
-  .post-header-inner {
-    padding: 2rem 1.35rem 2.25rem;
-  }
-
-  .post-body {
-    padding: 0 1.35rem 3rem;
-  }
-
-  .post-card {
-    padding: 1.25rem 1.35rem 1.75rem;
-  }
-
-  .post-title {
-    font-size: 1.9rem;
-  }
 }
 
 /* --- Blog post article page --- */
@@ -1570,6 +1554,94 @@ a:hover {
   font-size: 0.85rem;
   font-style: italic;
   line-height: 1.5;
+}
+
+/* --- Mobile post layout --- */
+
+/* Must sit after every base .post-* rule above to win the cascade: media queries
+   add no specificity, so an earlier block loses on a tie. (The general mobile
+   block near the top of the file is before those rules, which is exactly why the
+   post overrides that used to live there never applied.) */
+@media (max-width: 600px) {
+  /* Full-bleed article column: the card drops its frame and the body its side
+     padding, so prose gets the viewport minus a single ~1rem gutter. */
+  .post-body {
+    padding: 0 0 2.5rem;
+  }
+
+  .post-card {
+    padding: 1rem 1rem 1.5rem;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .post-header {
+    margin-bottom: 1.5rem;
+  }
+
+  .post-header-inner {
+    padding: 1.5rem 1rem 1.75rem;
+  }
+
+  .post-title {
+    font-size: 1.9rem;
+    letter-spacing: -0.02em;
+    overflow-wrap: break-word;
+  }
+
+  .post-lead {
+    margin-top: 0.75rem;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .post-content p {
+    margin-bottom: 1rem;
+    line-height: 1.6;
+  }
+
+  .post-content li {
+    line-height: 1.6;
+  }
+
+  .post-content h2 {
+    font-size: 1.4rem;
+    margin-top: 2rem;
+  }
+
+  .post-content h3,
+  .post-content h4 {
+    margin-top: 1.75rem;
+  }
+
+  .post-content h2,
+  .post-content h3,
+  .post-content h4 {
+    margin-bottom: 0.75rem;
+  }
+
+  /* margin-top/bottom rather than the shorthand, so the `auto` sides that centre
+     these blocks survive. Figure-wrapped media keeps its own `margin: 0 auto`
+     (higher specificity) — only the <figure> carries the spacing. */
+  .post-content figure,
+  .post-content .post-figure,
+  .post-content img,
+  .post-content video {
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .post-content figcaption {
+    margin-top: 0.6rem;
+  }
+
+  .code-block,
+  .post-content pre,
+  .post-content blockquote,
+  .post-content hr {
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
 }
 
 /* --- Syntax highlighting (highlight.js, GitHub-light palette) --- */
