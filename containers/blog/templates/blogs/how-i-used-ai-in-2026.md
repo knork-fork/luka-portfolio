@@ -117,4 +117,4 @@ Whether you like AI or not and whether you're comfortable with the current state
 
 If I had to guess, based on the fact that most of the topics I mentioned in this article are concerned with individual usage, I'd say 2027 will probably be either about more collaboration (for example, sharing those artifacts I mentioned) or more automation (better and more complex solutions around keeping and loading context).
 
-If you want to discuss the topic feel free to reach out (or leave a comment on the [LinkedIn post](<update with linkedin url>)).
+If you want to discuss the topic feel free to reach out (or leave a comment on the [LinkedIn post](https://lnkd.in/p/dkBjxJKE)).
