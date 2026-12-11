@@ -8,7 +8,7 @@ seo_description: An exploration of why AI can increase the speed of individual w
 embed_text: Why working faster with AI does not automatically translate into greater productivity or faster delivery.
 
 is_published: true
-is_featured: true
+is_featured: false
 
 tags: ["AI", "Engineering", "Productivity"]
 topic: null

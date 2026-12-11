@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="description" content="A retrospective on AI-assisted software development in 2026, covering workflow orchestration, context engineering, developer tooling, and model selection.">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+  <meta property="og:description" content="How my approach to AI-assisted software development evolved throughout 2026, what tools I built along the way, and what I learned from using them.">
+  <meta property="og:title" content="How I Used AI in 2026">
+  <meta property="og:url" content="https://luka-knezic.com/blog/how-i-used-ai-in-2026">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Luka Knežić">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How I Used AI in 2026">
+  <meta name="twitter:description" content="How my approach to AI-assisted software development evolved throughout 2026, what tools I built along the way, and what I learned from using them.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How I Used AI in 2026 — Luka Knežić</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="apple-touch-icon" sizes="180x180" href="/static/favicon/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/static/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/static/favicon/favicon-16x16.png">
+  <link rel="icon" type="image/x-icon" href="/static/favicon/favicon.ico">
+  <link rel="stylesheet" href="/static/dist/style.589ff171.css" data-build="style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <ul class="navbar-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/projects">Projects</a></li>
+      <li><a href="/blog" class="active">Blog</a></li>
+      <li><a href="/about">About</a></li>
+    </ul>
+  </nav>
+
+<main class="post">
+  <header class="post-header blog-card-grad-1">
+    <div class="post-header-inner">
+      <a class="post-back" href="/blog">&larr; Back to Blog</a>
+      <div class="post-meta">
+        <ul class="post-tags">
+          <li><a class="post-tag" href="/blog?tags=ai">AI</a></li>
+          <li><a class="post-tag" href="/blog?tags=engineering">Engineering</a></li>
+          <li><a class="post-tag" href="/blog?tags=developer-tooling">Developer Tooling</a></li>
+        </ul>
+        <time class="post-date" datetime="2026-12-04">Published Dec 4, 2026</time>
+      </div>
+      <h1 class="post-title">How I Used AI in 2026</h1>
+      <p class="post-lead">A year of experiments in AI-assisted software engineering</p>
+    </div>
+  </header>
+  <div class="post-body">
+    <article class="post-card">
+      <div class="post-content">
+<figure class="post-figure">
+  <img src="/static/blog_media/our-engineering-vs-their-vibecoding.jpg" alt="The state of engineering discourse in 2026">
+  <figcaption>The state of engineering discourse in 2026</figcaption>
+</figure>
+<h2>I became a manager of myself</h2>
+<p>Back in January 2026, most of the code I produced was written by me.
+I did use AI tools extensively, but that was limited to brainstorming (ChatGPT) and autocomplete (GitHub Copilot). I still typed out the majority of my output myself.</p>
+<p>By December of the same year, it had been months since I’d written anything more than a few lines at a time, and I barely remember what a deep coding session feels like.</p>
+<p>To be honest, I’m still not sure how I feel about that, or if that will have a larger effect on my ability to understand generated output, but I guess it’s somewhat similar to the classic developer-turned-manager path of losing touch with minute details and focusing on the bigger picture instead.</p>
+<p>This did however coincide with me making my way into architecture and software design, so I can probably consider myself lucky for getting a taste of designing and managing without having actual people mad at my mistakes. It also made for some quite unique and interesting experiences and workflows that I would have considered unusual and unorthodox before.</p>
+<h2>Opus &amp; Sonnet - Is more better?</h2>
+<p>I’m going to open up with something opinionated and slightly controversial (at least to AI-happy circles) and state that I prefer using Sonnet over Opus for 99% of my work, and have done so for quite some time now (probably since Opus 4.8 released).</p>
+<p>By mid-2026 I’ve stopped observing frontier LLMs making obvious mistakes.
+In an environment with strong deterministic tools (linters, static analysis, unit tests…) I’ve found that the issue is more often than not in unclear specs and underspecified requirements rather than the model failing to write proper syntax or hallucinating libraries and functions that do not exist.</p>
+<p>Further, I make it my mission to never leave space for the AI to make a decision - if I’m forced to own output which I didn’t create, the least I can do is control the direction. Essentially, the model can’t read my mind anyway so I’d rather go with a faster model that allows me to iterate quicker than a heavier and more expensive model wasting tokens on output I will throw away.</p>
+<p>In short, I recommend giving “weaker” models a try - using a top-of-the-line frontier model such as Fable to change a button color should <strong>not</strong> be the way to go.
+In fact, lately I’ve started considering even Sonnet slightly overkill (unless in an orchestration role), which is why I also recommend experimenting with open weight coding models. Mixture-of-experts models, such as Qwen’s 27B and 35B models, are a great start for local hardware (if you have the RAM for it).</p>
+<h2>Context engineering</h2>
+<p>As I’ve mentioned in the previous section, most frontier models tend to do what I tell them to do.
+That’s exactly where problems surface - thoughts and human language aren’t logical and unambiguous like the code is; how you say something is almost as important as what you say, and how what you say fits into the bigger picture is often even more important.</p>
+<p>In the subsections below I will roughly outline the evolution of how I interacted with AI tools.
+If you haven’t already, I recommend experimenting with them yourself and finding a workflow that suits you.</p>
+<h4>Plan mode</h4>
+<p>You’ve finally decided to try out your Claude subscription. You open up the chat window, type in “do stuff, make no mistakes”, click enter and then come back to a 50-file diff with hundreds or thousands of line changes. But it isn’t quite what you wanted - despite using the latest and greatest, Claude completely missed the point of what you instructed it to do.</p>
+<p>The first step everyone takes after that is trying out the plan mode. It’s a simple concept: you make the AI show you whether you two are on the same page, and if you aren’t it’s much faster to spot and fix than trying to review a finished implementation.</p>
+<p>You can also run multiple plan mode instances at once without the risk of stuff breaking because of code changes and context shifts.</p>
+<h4>Splitting the workflow into phases</h4>
+<p>Plan mode is great up until the point you hit a context wall and start to feel frustrated. Spotting and fixing the issues in the plan turns into a back-and-forth shouting match, and your prompts into a stream of verbal abuse that would’ve been grounds for an extended HR session had it been a living person instead of a computer algorithm on the other end of that chat.</p>
+<p>It’s a context issue - your one session holds all the history and memory from initial brainstorming to exploring the codebase, and the model can no longer reliably tell apart the latest direction and decision from what you decided is not practical 20 messages ago.</p>
+<p>This is the point where you’ll learn about artifacts (also known as handover documents). The idea is to dump any conclusions, decisions, details of the explored code, warnings, notes, gotchas and other output of a session into a plain text file that can then be used by follow-up sessions without having to re-explore and re-decide everything, and more importantly, the model is no longer confused about what’s decided and what isn’t.</p>
+<p>If you want to check out something more concrete, I went a step further and designed <a href="https://github.com/knork-fork/maestro">something I call <em>Maestro</em></a>. Instead of free-form prompting, it forces every ticket into a set workflow with defined phases, and also applies conventions (user-defined business and code rules). The idea is to start a ticket’s next phase in a new session so context always starts fresh, while decisions and information are carried over via artifacts.</p>
+<h4>How I set up my projects</h4>
+<p>By this point it should be clear that you can’t just dump whole project context into a single <code>CLAUDE.md</code> file and call it a day. Project’s <code>CLAUDE.md</code> (or <code>AGENTS.md</code>) file should be a guide on how to explore and use the project, rather than list every single rule, decision and feature description.</p>
+<p>Recently I’ve been experimenting with self-updating <code>CLAUDE.md</code> files. The catch-22 was that either the <code>CLAUDE.md</code> was left outdated and too terse to help new sessions, or it would get auto-updated every time the harness did something which led to the <code>CLAUDE.md</code> getting overfilled with garbage that muddied the context and did more harm than good.</p>
+<p>After a lot of trial and error I’ve finally reached a happy medium, so as a treat for you reading this far I’m including it below:</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="/static/blog_media/how-i-used-ai-claude-md.txt" target="_blank" rel="noopener">claude-md</a></td>
+<td>Initial project-root <code>CLAUDE.md</code> with self-update instruction</td>
+</tr>
+<tr>
+<td><a href="/static/blog_media/how-i-used-ai-subproject-skill.txt" target="_blank" rel="noopener">claude-md-subproject</a></td>
+<td>Skill for creating a <code>CLAUDE.md</code> for a specific feature, subproject or module that needs to split off from the main <code>CLAUDE.md</code> to prevent overflowing the context</td>
+</tr>
+</tbody>
+</table>
+<h2>To read or not to read</h2>
+<p>As I’ve mentioned above, I rarely leave space for the AI to make a decision, and the same goes for trusting its output - I don’t. I dislike the position of being responsible or owning something and then just handing it over to the next person without checking what was actually done. It’s wrong both socially (it’s unprofessional and even rude to expect the other person to do your work) and practically (entropy exists; leaving the entire pipeline up to a prediction model will eventually lead to the whole project breaking down).</p>
+<p>This is the part of the article where I will happily call out people who may find themselves in the words below.</p>
+<blockquote>
+<p>A slop grenade is unreviewed, low-quality AI-generated content—like a bloated email, chat wall of text, document, or pull request—lobbed at someone else without checking or editing it first (<a href="https://noslopgrenade.com/" target="_blank" rel="noopener">source</a>).</p>
+</blockquote>
+<p>Real productivity does not come from <a href="/blog/ai-makes-you-faster-but-not-productive" target="_blank" rel="noopener">chucking out as much output in as little time as possible</a>, so <strong>stop handing over slop grenades to people</strong>.</p>
+<h2>Useful tips</h2>
+<h4>Slash commands to keep in mind</h4>
+<p>If your harness of choice is Claude Code, open it up right now and type <code>/doctor</code>. This will run a detailed analysis on your local Claude Code setup and its usage. For example, it will warn you that you have an active MCP connector which you haven’t used in a month, and yet it’s wasting your context space for nothing.</p>
+<p>Also, try to keep an eye on your context usage with <code>/context</code>. This will tell you exactly how many tokens were spent per-category. As a rule of thumb, you should try to keep the context usage at around 40% to 50%. Go above that and you may find the model starts hallucinating and forgetting its instructions.</p>
+<h4>About MCP connectors</h4>
+<p>You should absolutely be concerned about MCP connectors, and try disabling ones that aren’t used.</p>
+<p>The way most harnesses or chats (including both Claude Code and desktop/web chat) work is fetching all available tools from all connected MCPs whenever a new session is started. This means that every session starts with X amount of tokens already in context, before you even prompted anything.</p>
+<p>Many connectors and plugins available to ChatGPT or <a href="http://Claude.ai">Claude.ai</a> come with a ton of available tools, and leaving all of them enabled and connected will be both expensive and limit the context window you have for a given task.</p>
+<p>If you are on the developing side and offer your users an MCP connector, try and offer them a routed exposure setting. Instead of dumping all the tools in the response, return only one master “router” tool that sits in front of available tools. This way the connector stays enabled, but it only ever adds a single tool description into the context until the point that the user uses the MCP connector.</p>
+<h2>What’s next</h2>
+<p>Whether you like AI or not and whether you’re comfortable with the current state of the economy and IT/tech sector, I’d say the cat’s out of the bag here, and AI is here to stay in some shape or form (just like the internet did after the dot-com bubble burst).</p>
+<p>If I had to guess, based on the fact that most of the topics I mentioned in this article are concerned with individual usage, I’d say 2027 will probably be either about more collaboration (for example, sharing those artifacts I mentioned) or more automation (better and more complex solutions around keeping and loading context).</p>
+<p>If you want to discuss the topic feel free to reach out (or leave a comment on the <a href="update%20with%20linkedin%20url">LinkedIn post</a>).</p>
+      </div>
+    </article>
+  </div>
+</main>
+
+  <footer class="footer">
+    <ul class="footer-socials">
+      <li>
+        <a href="https://github.com/knork-fork" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.009-.866-.013-1.7-2.782.604-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.268 2.75 1.026A9.578 9.578 0 0 1 12 6.836a9.59 9.59 0 0 1 2.504.337c1.909-1.294 2.747-1.026 2.747-1.026.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
+        </a>
+      </li>
+      <li>
+        <a href="https://linkedin.com/in/lukaknezic98" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM6.84 20.452H3.834V9H6.84v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        </a>
+      </li>
+    </ul>
+    <span class="footer-copy">&copy; 2026 Luka Knežić</span>
+  </footer>
+
+  <script src="/static/dist/blog.5765d690.js" data-build="blog.js"></script>
+  <script src="/static/dist/lightbox.7c1fd715.js" data-build="lightbox.js"></script>
+</body>
+</html>
